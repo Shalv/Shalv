@@ -1,0 +1,2 @@
+<?php
+class WorklogController { public function store(): void { require_role(['super_admin','support_engineer']); (new Worklog())->create(['ticket_id'=>(int)$_POST['ticket_id'],'engineer_id'=>$_SESSION['user']['id'],'work_date'=>$_POST['work_date'],'start_time'=>$_POST['start_time'],'end_time'=>$_POST['end_time'],'hours_spent'=>(float)$_POST['hours_spent'],'activity_notes'=>$_POST['activity_notes'],'billable'=>isset($_POST['billable'])?1:0]); redirect('/tickets'); } }

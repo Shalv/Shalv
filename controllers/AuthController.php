@@ -1,0 +1,2 @@
+<?php
+class AuthController { public function loginForm(): void { require BASE_PATH.'/views/login.php'; } public function login(): void { $u=(new User())->findByEmail($_POST['email']??''); if (!$u || !password_verify($_POST['password']??'', $u['password_hash'])) { $_SESSION['flash']='Invalid credentials'; redirect('/login'); } session_regenerate_id(true); $_SESSION['user']=['id'=>$u['id'],'name'=>$u['name'],'email'=>$u['email'],'role'=>$u['role'],'customer_id'=>$u['customer_id']]; redirect('/'); } public function logout(): void { session_destroy(); redirect('/login'); } }

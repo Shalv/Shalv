@@ -1,0 +1,2 @@
+<?php
+class ReportController { public function index(): void { require_login(); header('Content-Type: text/csv'); header('Content-Disposition: attachment; filename="ticket-report.csv"'); $out=fopen('php://output','w'); fputcsv($out,['Ticket','Customer','Priority','Status','Created']); foreach ((new Ticket())->all() as $t) fputcsv($out,[$t['ticket_number'],$t['company_name'],$t['priority'],$t['status'],$t['created_at']]); } }
