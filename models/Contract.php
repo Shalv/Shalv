@@ -1,0 +1,5 @@
+<?php
+class Contract extends BaseModel {
+    public function activeForCustomer(int $customerId): ?array { $s=$this->db->prepare('SELECT * FROM contracts WHERE customer_id=:id AND status="active" ORDER BY contract_end DESC LIMIT 1'); $s->execute(['id'=>$customerId]); return $s->fetch() ?: null; }
+    public function addHours(int $customerId, float $hours, string $type='AMC Purchase'): void { $this->db->beginTransaction(); $contract=$this->activeForCustomer($customerId); if (!$contract) throw new RuntimeException('Active contract not found'); $new=(float)$contract['balance_hours']+$hours; $this->db->prepare('UPDATE contracts SET allocated_hours=allocated_hours+:h,balance_hours=:b WHERE id=:id')->execute(['h'=>$hours,'b'=>$new,'id'=>$contract['id']]); $this->db->prepare('INSERT INTO amc_transactions(transaction_no,customer_id,contract_id,type,hours_added,hours_deducted,balance,transaction_date) VALUES(:no,:cid,:ct,:type,:add,0,:bal,CURDATE())')->execute(['no'=>'AMC-'.date('YmdHis'),'cid'=>$customerId,'ct'=>$contract['id'],'type'=>$type,'add'=>$hours,'bal'=>$new]); $this->db->commit(); }
+}
