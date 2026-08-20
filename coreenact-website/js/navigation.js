@@ -1,0 +1,4 @@
+(function(){
+  function initNavigation(){const header=document.querySelector('[data-header]');const toggle=document.querySelector('.nav-toggle');const menu=document.querySelector('.mobile-menu');const setHeader=()=>header&&header.classList.toggle('scrolled',scrollY>18);setHeader();addEventListener('scroll',setHeader,{passive:true});if(toggle&&menu){toggle.addEventListener('click',()=>{const open=!menu.classList.contains('is-open');toggle.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));if(window.gsap){gsap.to(menu,{x:open?'0%':'100%',autoAlpha:open?1:0,duration:.45,ease:'power3.out'});menu.classList.toggle('is-open',open)}else{menu.classList.toggle('is-open',open)}});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true')}))}}
+  window.addEventListener('DOMContentLoaded',initNavigation);
+})();
